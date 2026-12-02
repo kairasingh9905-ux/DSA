@@ -30,7 +30,7 @@ Node *buildTree(vector<int> order)
 void inOrder(Node *root)
 
 {
-    if (root == NULL)
+    if (root == NULL) // base case
     {
         return;
     }
