@@ -34,7 +34,7 @@ void inOrder(Node *root)
     {
         return;
     }
-    inOrder(root->left);
+    inOrder(root->left); // for left tree
     cout << root->data << " ";
     inOrder(root->right);
 }
