@@ -18,7 +18,7 @@ int indx = -1;
 Node *buildTree(vector<int> order)
 {
     indx++;
-    if (order[indx] == -1)
+    if (order[indx] == -1) // base case
     {
         return NULL;
     }
