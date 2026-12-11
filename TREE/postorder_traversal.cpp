@@ -39,7 +39,7 @@ void postorder(Node *root)
 }
 int main()
 {
-    vector<int> order = {3, 4, -1, -1, 5, 6, -1, -1, 2, -1, -1};
+    vector<int> order = {3, 4, -1, -1, 5, 6, -1, -1, 2, -1, -1}; // preorder array
     Node *root = buildTree(order);
     postorder(root); // left->right->root
     cout << endl;
