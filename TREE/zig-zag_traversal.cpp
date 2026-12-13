@@ -34,18 +34,18 @@ vector<vector<int>> zigzag(Node *root)
     {
         return result;
     }
-    queue<Node *> nodesQueue;
+    queue<Node *> nodesQueue; // made the queue
     nodesQueue.push(root);
     bool lefttoright = true;
     while (!nodesQueue.empty())
     {
         int size = nodesQueue.size();
-        vector<int> row(size);
+        vector<int> row(size); // rows in the queue
         for (int i = 0; i < size; i++)
         {
-            Node *p = nodesQueue.front();
+            Node *p = nodesQueue.front(); // values
             nodesQueue.pop();
-            int indx = (lefttoright) ? i : size - 1 - i; // size of node
+            int indx = (lefttoright) ? i : size - 1 - i; // to fill the values like left to right or right to left
             row[indx] = p->data;
             if (p->left)
             {
