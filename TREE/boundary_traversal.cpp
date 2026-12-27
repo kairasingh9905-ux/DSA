@@ -27,11 +27,11 @@ Node *buildTree(vector<int> preorder)
     root->right = buildTree(preorder);
     return root;
 }
-bool isLeaf(Node *root)
+bool isLeaf(Node *root) // to check leaf node
 {
     return root->left == NULL && root->right == NULL;
 }
-void addLeftBoundary(Node *root, vector<int> &res)
+void addLeftBoundary(Node *root, vector<int> &res) // to add left boundary
 {
     Node *curr = root->left;
     while (curr)
@@ -50,7 +50,7 @@ void addLeftBoundary(Node *root, vector<int> &res)
         }
     }
 }
-void addRightBoundary(Node *root, vector<int> &res)
+void addRightBoundary(Node *root, vector<int> &res) // to add right boundary
 {
     Node *curr = root->right;
     vector<int> temp;
@@ -75,7 +75,7 @@ void addRightBoundary(Node *root, vector<int> &res)
     }
 }
 
-void addLeaf(Node *root, vector<int> &res)
+void addLeaf(Node *root, vector<int> &res) // to add leaf node through inorder_traversal
 {
     if (isLeaf(root))
     {
@@ -91,7 +91,7 @@ void addLeaf(Node *root, vector<int> &res)
         addLeaf(root->right, res);
     }
 }
-vector<int> printBoundary(Node *root)
+vector<int> printBoundary(Node *root) // root->left->leaf nodes->right
 {
     vector<int> res;
     if (!root)
