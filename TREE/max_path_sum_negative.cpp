@@ -15,7 +15,7 @@ public:
     }
 };
 int indx = -1;
-Node *buildTree(vector<int> preorder)
+Node *buildTree(vector<int> preorder) // build tree
 {
     indx++;
     if (preorder[indx] == -1)
