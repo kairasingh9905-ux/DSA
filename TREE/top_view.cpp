@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <map>
-#include <queue;
+#include <queue>
 using namespace std;
 class Node
 {
@@ -37,5 +37,43 @@ vector<int> topView(Node *root)
         return ans;
     }
     map<int, int> mpp;
-    queue < pair<Node *,int>>q;
+    queue<pair<Node *, int>> q;
+    q.push({root, 0});
+    while (!q.empty())
+    {
+        auto it = q.front();
+        q.pop();
+        Node *node = it.first;
+        int line = it.second;
+        if (mpp.find(line) == mpp.end())
+        {
+            mpp[line] = node->data;
+        }
+        if (node->left != NULL)
+        {
+            q.push({node->left, line - 1});
+        }
+        if (node->right != NULL)
+        {
+            q.push({node->right, line + 1});
+        }
+    }
+    for (auto it : mpp)
+    {
+        ans.push_back(it.second);
+    }
+    return ans;
+}
+int main()
+{
+    vector<int> preorder = {1, 2, 4, -1, -1, 5, 6, -1, -1, -1, 3, -1, 7, -1, -1};
+    Node *root = buildTree(preorder);
+    vector<int> result = topView(root);
+    cout << "top view:";
+    for (int x : result)
+    {
+        cout << x << " ";
+    }
+    cout << endl;
+    return 0;
 }
