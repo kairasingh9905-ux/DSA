@@ -36,9 +36,9 @@ vector<int> bottomView(Node *root)
     {
         return ans;
     }
-    map<int, int> mpp;
-    queue<pair<Node *, int>> q;
-    q.push({root, 0});
+    map<int, int> mpp;          // map
+    queue<pair<Node *, int>> q; // queue
+    q.push({root, 0});          // added in queue
     while (!q.empty())
     {
         auto it = q.front();
