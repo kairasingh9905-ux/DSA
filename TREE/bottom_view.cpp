@@ -41,8 +41,8 @@ vector<int> bottomView(Node *root)
     q.push({root, 0});          // added in queue
     while (!q.empty())
     {
-        auto it = q.front();
-        q.pop();
+        auto it = q.front(); // adding in queue
+        q.pop();             // removing the last
         Node *node = it.first;
         int line = it.second;
         mpp[line] = node->data;
